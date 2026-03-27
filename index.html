@@ -1,0 +1,474 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.d{padding:28px;background:#fff;font-family:sans-serif;}
+.sec-title{font-size:11px;font-weight:500;color:#4F2D7F;text-transform:uppercase;letter-spacing:.07em;padding-bottom:6px;border-bottom:1.5px solid #4F2D7F;margin-bottom:16px;}
+.sec{margin-bottom:32px;}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:32px;}
+.kpi{background:#f7f4fc;border-radius:8px;padding:12px 14px;}
+.kpi-lbl{font-size:11px;color:#7a6a99;margin-bottom:3px;}
+.kpi-val{font-size:22px;font-weight:500;color:#4F2D7F;}
+.kpi-val.hi{color:#E2007A;}
+.kpi-note{font-size:10px;color:#bbb;margin-top:2px;}
+.panel{border:0.5px solid #e4ddf5;border-radius:10px;overflow:hidden;background:#fff;}
+.htable{width:100%;border-collapse:collapse;font-size:12px;}
+.htable th{background:#f3effe;color:#4F2D7F;font-weight:500;font-size:11px;padding:8px 10px;text-align:left;border-bottom:1px solid #ddd6f3;}
+.htable th.r{text-align:right;}
+.row-bb{background:#f3effe;}
+.row-bb td{font-weight:500;color:#4F2D7F;font-size:12px;padding:7px 10px;border-bottom:0.5px solid #e4ddf5;}
+.row-ep{background:#faf8ff;}
+.row-ep td{color:#333;padding:6px 10px;border-bottom:0.5px solid #f0ebfa;}
+.row-ft{background:#fff;}
+.row-ft td{color:#555;padding:5px 10px;border-bottom:0.5px solid #f7f4fc;font-size:11px;}
+.i1{padding-left:22px !important;}
+.i2{padding-left:40px !important;}
+.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;}
+.ph{background:#fde8f3;color:#E2007A;}
+.pm{background:#ede8fa;color:#4F2D7F;}
+.pl{background:#e5f7fd;color:#007ba3;}
+.bw{background:#f0ebfa;border-radius:4px;height:6px;width:100%;min-width:50px;}
+.bf{height:6px;border-radius:4px;}
+.bb-dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:#4F2D7F;margin-right:6px;vertical-align:middle;}
+.ep-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9b7fd4;margin-right:6px;vertical-align:middle;}
+.ft-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#ccc;margin-right:8px;vertical-align:middle;}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px;}
+.p16{padding:16px;}
+.leg{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;}
+.leg span{font-size:11px;color:#555;display:flex;align-items:center;gap:4px;}
+.leg-dot{width:9px;height:9px;border-radius:2px;display:inline-block;}
+</style>
+
+<div class="d">
+
+  <div style="border-bottom:2px solid #4F2D7F;padding-bottom:10px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;">
+    <div>
+      <div style="font-size:18px;font-weight:500;color:#4F2D7F;">SomosBelcorp · T2M Dashboard</div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px;">Journey: Consultant &nbsp;·&nbsp; Promedio de días por fase &nbsp;·&nbsp; 2025 YTD</div>
+    </div>
+    <span style="background:#4F2D7F;color:#fff;font-size:10px;padding:3px 10px;border-radius:20px;">Epics &amp; Features</span>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-lbl">T2M más alto (Epic)</div><div class="kpi-val hi">191d</div><div class="kpi-note">Top Tier Service Experience</div></div>
+    <div class="kpi"><div class="kpi-lbl">T2M más bajo (Epic)</div><div class="kpi-val" style="color:#00B5E2;">59d</div><div class="kpi-note">Top Tier Reservation EVO</div></div>
+    <div class="kpi"><div class="kpi-lbl">Principal bottleneck</div><div class="kpi-val hi">Design &amp; Dev</div><div class="kpi-note">Fase con mayor peso</div></div>
+    <div class="kpi"><div class="kpi-lbl">Promedio general T2M</div><div class="kpi-val">100d</div><div class="kpi-note">Across 4 Epics</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">1 · T2M por Epic y Feature — vista jerárquica</div>
+    <div class="panel">
+      <table class="htable">
+        <thead>
+          <tr>
+            <th style="width:38%">Epic / Feature</th>
+            <th class="r" style="width:11%">Discovery</th>
+            <th class="r" style="width:13%">Design &amp; Dev</th>
+            <th class="r" style="width:13%">Testing &amp; Val</th>
+            <th class="r" style="width:11%">T2M 2025</th>
+            <th style="width:14%">Barra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-bb">
+            <td><span class="bb-dot"></span>Boost Productivity</td>
+            <td style="text-align:right;color:#888;">33</td>
+            <td style="text-align:right;color:#888;">23</td>
+            <td style="text-align:right;color:#888;">35</td>
+            <td style="text-align:right;"><span class="pill ph">86d</span></td>
+            <td><div class="bw"><div class="bf" style="width:45%;background:#E2007A;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>Smart Search</td>
+            <td style="text-align:right;color:#888;">18</td>
+            <td style="text-align:right;color:#888;">12</td>
+            <td style="text-align:right;color:#888;">19</td>
+            <td style="text-align:right;"><span class="pill pm">49d</span></td>
+            <td><div class="bw"><div class="bf" style="width:26%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Quickwins ordenamiento</td>
+            <td style="text-align:right;color:#bbb;">4</td>
+            <td style="text-align:right;color:#bbb;">2</td>
+            <td style="text-align:right;color:#bbb;">1</td>
+            <td style="text-align:right;"><span class="pill pl">7d</span></td>
+            <td><div class="bw"><div class="bf" style="width:4%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Mejoras Accuracy</td>
+            <td style="text-align:right;color:#bbb;">14</td>
+            <td style="text-align:right;color:#bbb;">10</td>
+            <td style="text-align:right;color:#bbb;">18</td>
+            <td style="text-align:right;"><span class="pill pm">42d</span></td>
+            <td><div class="bw"><div class="bf" style="width:22%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Mejoras Experiencia</td>
+            <td style="text-align:right;color:#bbb;">12</td>
+            <td style="text-align:right;color:#bbb;">9</td>
+            <td style="text-align:right;color:#bbb;">15</td>
+            <td style="text-align:right;"><span class="pill pm">36d</span></td>
+            <td><div class="bw"><div class="bf" style="width:19%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>Earnings 360°</td>
+            <td style="text-align:right;color:#888;">20</td>
+            <td style="text-align:right;color:#888;">18</td>
+            <td style="text-align:right;color:#888;">22</td>
+            <td style="text-align:right;"><span class="pill ph">60d</span></td>
+            <td><div class="bw"><div class="bf" style="width:31%;background:#E2007A;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Incentivos</td>
+            <td style="text-align:right;color:#bbb;">8</td>
+            <td style="text-align:right;color:#bbb;">7</td>
+            <td style="text-align:right;color:#bbb;">9</td>
+            <td style="text-align:right;"><span class="pill pl">24d</span></td>
+            <td><div class="bw"><div class="bf" style="width:13%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Gana+</td>
+            <td style="text-align:right;color:#bbb;">7</td>
+            <td style="text-align:right;color:#bbb;">6</td>
+            <td style="text-align:right;color:#bbb;">7</td>
+            <td style="text-align:right;"><span class="pill pl">20d</span></td>
+            <td><div class="bw"><div class="bf" style="width:10%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Earnings awareness</td>
+            <td style="text-align:right;color:#bbb;">5</td>
+            <td style="text-align:right;color:#bbb;">5</td>
+            <td style="text-align:right;color:#bbb;">6</td>
+            <td style="text-align:right;"><span class="pill pl">16d</span></td>
+            <td><div class="bw"><div class="bf" style="width:8%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>Isa Copilot</td>
+            <td style="text-align:right;color:#888;">14</td>
+            <td style="text-align:right;color:#888;">10</td>
+            <td style="text-align:right;color:#888;">12</td>
+            <td style="text-align:right;"><span class="pill pm">36d</span></td>
+            <td><div class="bw"><div class="bf" style="width:19%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Awareness</td>
+            <td style="text-align:right;color:#bbb;">14</td>
+            <td style="text-align:right;color:#bbb;">10</td>
+            <td style="text-align:right;color:#bbb;">12</td>
+            <td style="text-align:right;"><span class="pill pm">36d</span></td>
+            <td><div class="bw"><div class="bf" style="width:19%;background:#9b7fd4;"></div></div></td>
+          </tr>
+
+          <tr class="row-bb">
+            <td><span class="bb-dot"></span>Personalized Experience</td>
+            <td style="text-align:right;color:#888;">14</td>
+            <td style="text-align:right;color:#888;">27</td>
+            <td style="text-align:right;color:#888;">25</td>
+            <td style="text-align:right;"><span class="pill pm">66d</span></td>
+            <td><div class="bw"><div class="bf" style="width:35%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>New Cs Guided Experience</td>
+            <td style="text-align:right;color:#888;">8</td>
+            <td style="text-align:right;color:#888;">16</td>
+            <td style="text-align:right;color:#888;">14</td>
+            <td style="text-align:right;"><span class="pill pm">38d</span></td>
+            <td><div class="bw"><div class="bf" style="width:20%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Home</td>
+            <td style="text-align:right;color:#bbb;">3</td>
+            <td style="text-align:right;color:#bbb;">6</td>
+            <td style="text-align:right;color:#bbb;">5</td>
+            <td style="text-align:right;"><span class="pill pl">14d</span></td>
+            <td><div class="bw"><div class="bf" style="width:7%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Guided components</td>
+            <td style="text-align:right;color:#bbb;">3</td>
+            <td style="text-align:right;color:#bbb;">6</td>
+            <td style="text-align:right;color:#bbb;">5</td>
+            <td style="text-align:right;"><span class="pill pl">14d</span></td>
+            <td><div class="bw"><div class="bf" style="width:7%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Training Capsules</td>
+            <td style="text-align:right;color:#bbb;">2</td>
+            <td style="text-align:right;color:#bbb;">4</td>
+            <td style="text-align:right;color:#bbb;">4</td>
+            <td style="text-align:right;"><span class="pill pl">10d</span></td>
+            <td><div class="bw"><div class="bf" style="width:5%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>Experience to drive growth</td>
+            <td style="text-align:right;color:#888;">6</td>
+            <td style="text-align:right;color:#888;">11</td>
+            <td style="text-align:right;color:#888;">11</td>
+            <td style="text-align:right;"><span class="pill pl">28d</span></td>
+            <td><div class="bw"><div class="bf" style="width:15%;background:#00B5E2;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Home Revamp</td>
+            <td style="text-align:right;color:#bbb;">6</td>
+            <td style="text-align:right;color:#bbb;">11</td>
+            <td style="text-align:right;color:#bbb;">11</td>
+            <td style="text-align:right;"><span class="pill pl">28d</span></td>
+            <td><div class="bw"><div class="bf" style="width:15%;background:#00B5E2;"></div></div></td>
+          </tr>
+
+          <tr class="row-bb">
+            <td><span class="bb-dot"></span>Top Tier Service</td>
+            <td style="text-align:right;color:#888;">60</td>
+            <td style="text-align:right;color:#E2007A;font-weight:500;">60</td>
+            <td style="text-align:right;color:#E2007A;font-weight:500;">72</td>
+            <td style="text-align:right;"><span class="pill ph">191d</span></td>
+            <td><div class="bw"><div class="bf" style="width:100%;background:#E2007A;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>Fix the basics</td>
+            <td style="text-align:right;color:#888;">22</td>
+            <td style="text-align:right;color:#888;">24</td>
+            <td style="text-align:right;color:#888;">28</td>
+            <td style="text-align:right;"><span class="pill ph">74d</span></td>
+            <td><div class="bw"><div class="bf" style="width:39%;background:#E2007A;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Reservation Process Evo</td>
+            <td style="text-align:right;color:#bbb;">12</td>
+            <td style="text-align:right;color:#bbb;">13</td>
+            <td style="text-align:right;color:#bbb;">14</td>
+            <td style="text-align:right;"><span class="pill pm">39d</span></td>
+            <td><div class="bw"><div class="bf" style="width:20%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>100% Offer Visualization</td>
+            <td style="text-align:right;color:#bbb;">10</td>
+            <td style="text-align:right;color:#bbb;">11</td>
+            <td style="text-align:right;color:#bbb;">14</td>
+            <td style="text-align:right;"><span class="pill pm">35d</span></td>
+            <td><div class="bw"><div class="bf" style="width:18%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>Post-Sales</td>
+            <td style="text-align:right;color:#888;">20</td>
+            <td style="text-align:right;color:#888;">20</td>
+            <td style="text-align:right;color:#888;">22</td>
+            <td style="text-align:right;"><span class="pill ph">62d</span></td>
+            <td><div class="bw"><div class="bf" style="width:32%;background:#E2007A;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Post-Sales flows</td>
+            <td style="text-align:right;color:#bbb;">20</td>
+            <td style="text-align:right;color:#bbb;">20</td>
+            <td style="text-align:right;color:#bbb;">22</td>
+            <td style="text-align:right;"><span class="pill ph">62d</span></td>
+            <td><div class="bw"><div class="bf" style="width:32%;background:#E2007A;"></div></div></td>
+          </tr>
+          <tr class="row-ep">
+            <td class="i1"><span class="ep-dot"></span>Real time Billing: Value-driven experience</td>
+            <td style="text-align:right;color:#888;">18</td>
+            <td style="text-align:right;color:#888;">16</td>
+            <td style="text-align:right;color:#888;">22</td>
+            <td style="text-align:right;"><span class="pill ph">56d</span></td>
+            <td><div class="bw"><div class="bf" style="width:29%;background:#9b7fd4;"></div></div></td>
+          </tr>
+          <tr class="row-ft">
+            <td class="i2"><span class="ft-dot"></span>Value proposition awareness</td>
+            <td style="text-align:right;color:#bbb;">18</td>
+            <td style="text-align:right;color:#bbb;">16</td>
+            <td style="text-align:right;color:#bbb;">22</td>
+            <td style="text-align:right;"><span class="pill ph">56d</span></td>
+            <td><div class="bw"><div class="bf" style="width:29%;background:#9b7fd4;"></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="leg" style="margin-top:8px;">
+      <span><span class="leg-dot" style="background:#E2007A;"></span>Alto T2M (≥60d)</span>
+      <span><span class="leg-dot" style="background:#9b7fd4;"></span>Medio T2M (30–59d)</span>
+      <span><span class="leg-dot" style="background:#00B5E2;"></span>Bajo T2M (&lt;30d)</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">2 · T2M por Epic — comparativo horizontal (OnTime view)</div>
+    <div class="panel p16">
+      <div style="font-size:11px;color:#aaa;margin-bottom:14px;">Promedio de días por fase · ordenado por T2M total desc</div>
+      <div id="epicLegend" style="display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap;font-size:11px;color:#555;"></div>
+      <div style="position:relative;width:100%;height:220px;">
+        <canvas id="epicChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="sec" style="margin-bottom:0;">
+      <div class="sec-title">3 · Distribución de fases por Epic</div>
+      <div class="panel p16">
+        <div style="font-size:11px;color:#aaa;margin-bottom:14px;">Peso relativo de cada fase en el T2M total</div>
+        <div id="phaseLegend" style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap;font-size:11px;color:#555;"></div>
+        <div style="position:relative;width:100%;height:200px;">
+          <canvas id="phaseChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="sec" style="margin-bottom:0;">
+      <div class="sec-title">4 · Breakdown de fases — tabla OnTime</div>
+      <div class="panel p16">
+        <div style="font-size:11px;color:#aaa;margin-bottom:14px;">Días promedio por Epic y fase</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr style="border-bottom:1px solid #e4ddf5;">
+              <th style="text-align:left;color:#4F2D7F;font-weight:500;padding:6px 0;font-size:11px;">Epic</th>
+              <th style="text-align:right;color:#4F2D7F;font-weight:500;padding:6px 4px;font-size:11px;">Disc.</th>
+              <th style="text-align:right;color:#4F2D7F;font-weight:500;padding:6px 4px;font-size:11px;">Des&amp;Dev</th>
+              <th style="text-align:right;color:#4F2D7F;font-weight:500;padding:6px 4px;font-size:11px;">Test</th>
+              <th style="text-align:right;color:#4F2D7F;font-weight:500;padding:6px 4px;font-size:11px;">T2M</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:0.5px solid #f0ebfa;">
+              <td style="padding:6px 0;font-size:11px;color:#333;">Top Tier Svc Exp</td>
+              <td style="text-align:right;padding:6px 4px;color:#888;">60</td>
+              <td style="text-align:right;padding:6px 4px;color:#E2007A;font-weight:500;">60</td>
+              <td style="text-align:right;padding:6px 4px;color:#E2007A;font-weight:500;">72</td>
+              <td style="text-align:right;padding:6px 4px;"><span class="pill ph">191</span></td>
+            </tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;">
+              <td style="padding:6px 0;font-size:11px;color:#333;">Boost Productivity</td>
+              <td style="text-align:right;padding:6px 4px;color:#888;">33</td>
+              <td style="text-align:right;padding:6px 4px;color:#4F2D7F;font-weight:500;">23</td>
+              <td style="text-align:right;padding:6px 4px;color:#888;">35</td>
+              <td style="text-align:right;padding:6px 4px;"><span class="pill ph">86</span></td>
+            </tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;">
+              <td style="padding:6px 0;font-size:11px;color:#333;">Personalize Exp</td>
+              <td style="text-align:right;padding:6px 4px;color:#888;">14</td>
+              <td style="text-align:right;padding:6px 4px;color:#4F2D7F;font-weight:500;">27</td>
+              <td style="text-align:right;padding:6px 4px;color:#888;">25</td>
+              <td style="text-align:right;padding:6px 4px;"><span class="pill pm">66</span></td>
+            </tr>
+            <tr>
+              <td style="padding:6px 0;font-size:11px;color:#333;">Top Tier Rsrv EVO</td>
+              <td style="text-align:right;padding:6px 4px;color:#00B5E2;font-weight:500;">4</td>
+              <td style="text-align:right;padding:6px 4px;color:#888;">35</td>
+              <td style="text-align:right;padding:6px 4px;color:#888;">20</td>
+              <td style="text-align:right;padding:6px 4px;"><span class="pill pl">59</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr style="border-top:1px solid #e4ddf5;">
+              <td style="padding:7px 0;font-size:11px;color:#4F2D7F;font-weight:500;">Promedio</td>
+              <td style="text-align:right;padding:7px 4px;font-size:11px;color:#4F2D7F;font-weight:500;">28</td>
+              <td style="text-align:right;padding:7px 4px;font-size:11px;color:#E2007A;font-weight:500;">36</td>
+              <td style="text-align:right;padding:7px 4px;font-size:11px;color:#4F2D7F;font-weight:500;">38</td>
+              <td style="text-align:right;padding:7px 4px;"><span class="pill ph">100</span></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:24px;">
+    <div class="sec-title">5 · T2M total por Epic — ranking (OnTime bar view)</div>
+    <div class="panel p16">
+      <div style="font-size:11px;color:#aaa;margin-bottom:14px;">T2M 2025 YTD · días totales</div>
+      <div style="position:relative;width:100%;height:220px;">
+        <canvas id="rankChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const epicLabels = ['Top Tier Svc Exp','Boost Productivity','Personalize Exp','Top Tier Rsrv EVO'];
+const discovery = [60,33,14,4];
+const devdes = [60,23,27,35];
+const testing = [72,35,25,20];
+const total = [191,86,66,59];
+
+const epicLegData = [
+  {label:'Top Tier Svc Exp · 191d', color:'#E2007A'},
+  {label:'Boost Productivity · 86d', color:'#4F2D7F'},
+  {label:'Personalize Exp · 66d', color:'#9b7fd4'},
+  {label:'Top Tier Rsrv EVO · 59d', color:'#00B5E2'}
+];
+const phaseLegData = [
+  {label:'Discovery · avg 28d', color:'#9b7fd4'},
+  {label:'Design & Dev · avg 36d', color:'#4F2D7F'},
+  {label:'Testing & Val · avg 38d', color:'#00B5E2'}
+];
+
+const eLeg = document.getElementById('epicLegend');
+epicLegData.forEach(d => {
+  eLeg.innerHTML += `<span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:${d.color};display:inline-block;"></span>${d.label}</span>`;
+});
+const pLeg = document.getElementById('phaseLegend');
+phaseLegData.forEach(d => {
+  pLeg.innerHTML += `<span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:${d.color};display:inline-block;"></span>${d.label}</span>`;
+});
+
+new Chart(document.getElementById('epicChart'), {
+  type:'bar',
+  data:{
+    labels: epicLabels,
+    datasets:[
+      {label:'Discovery', data:discovery, backgroundColor:'#9b7fd4', borderRadius:2},
+      {label:'Design & Dev', data:devdes, backgroundColor:'#4F2D7F', borderRadius:2},
+      {label:'Testing & Val', data:testing, backgroundColor:'#00B5E2', borderRadius:2}
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y}d`}}},
+    scales:{
+      x:{stacked:true, grid:{display:false}, ticks:{font:{size:11}, color:'#888'}},
+      y:{stacked:true, grid:{color:'rgba(0,0,0,0.05)'}, ticks:{font:{size:11}, color:'#bbb', callback:v=>v+'d'}}
+    }
+  }
+});
+
+new Chart(document.getElementById('phaseChart'), {
+  type:'bar',
+  data:{
+    labels: epicLabels,
+    datasets:[
+      {label:'Discovery', data:discovery.map((v,i)=>Math.round(v/total[i]*100)), backgroundColor:'#9b7fd4', borderRadius:2},
+      {label:'Design & Dev', data:devdes.map((v,i)=>Math.round(v/total[i]*100)), backgroundColor:'#4F2D7F', borderRadius:2},
+      {label:'Testing & Val', data:testing.map((v,i)=>Math.round(v/total[i]*100)), backgroundColor:'#00B5E2', borderRadius:2}
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y}%`}}},
+    scales:{
+      x:{stacked:true, grid:{display:false}, ticks:{font:{size:11}, color:'#888'}},
+      y:{stacked:true, max:100, grid:{color:'rgba(0,0,0,0.05)'}, ticks:{font:{size:11}, color:'#bbb', callback:v=>v+'%'}}
+    }
+  }
+});
+
+new Chart(document.getElementById('rankChart'), {
+  type:'bar',
+  data:{
+    labels: epicLabels,
+    datasets:[{
+      label:'T2M 2025',
+      data: total,
+      backgroundColor: total.map(v => v===Math.max(...total) ? '#E2007A' : '#4F2D7F'),
+      borderRadius:3
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>`T2M: ${ctx.parsed.x}d`}}},
+    scales:{
+      x:{grid:{color:'rgba(0,0,0,0.05)'}, ticks:{font:{size:11}, color:'#bbb', callback:v=>v+'d'}},
+      y:{grid:{display:false}, ticks:{font:{size:11}, color:'#555'}}
+    }
+  }
+});
+</script>
