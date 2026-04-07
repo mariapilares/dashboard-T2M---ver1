@@ -21,10 +21,6 @@
 .row-ft td{color:#555;padding:5px 10px;border-bottom:0.5px solid #f7f4fc;font-size:11px;}
 .i1{padding-left:22px !important;}
 .i2{padding-left:40px !important;}
-.pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;}
-.ph{background:#fde8f3;color:#E2007A;}
-.pm{background:#ede8fa;color:#4F2D7F;}
-.pl{background:#e5f7fd;color:#007ba3;}
 .bb-dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:#4F2D7F;margin-right:6px;vertical-align:middle;}
 .ep-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9b7fd4;margin-right:6px;vertical-align:middle;}
 .ft-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#ccc;margin-right:8px;vertical-align:middle;}
@@ -36,6 +32,16 @@
 .hl{font-size:10px;color:#555;line-height:1.4;}
 .hl.red{color:#b5005a;}
 .hl.cyan{color:#007ba3;}
+.t2m-cell{display:flex;flex-direction:column;gap:3px;min-width:110px;}
+.t2m-nums{display:flex;justify-content:space-between;align-items:baseline;}
+.t2m-real{font-size:12px;font-weight:500;}
+.t2m-meta{font-size:10px;color:#aaa;}
+.t2m-delta{font-size:10px;font-weight:500;}
+.delta-over{color:#E2007A;}
+.delta-under{color:#3db87a;}
+.bar-track{position:relative;height:5px;background:#eee;border-radius:3px;width:100%;}
+.bar-real{position:absolute;top:0;left:0;height:5px;border-radius:3px;}
+.bar-goal{position:absolute;top:-2px;width:2px;height:9px;background:#4F2D7F;border-radius:1px;}
 .na{color:#ddd;font-size:11px;}
 </style>
 
@@ -50,10 +56,19 @@
   </div>
 
   <div class="kpi-row">
-    <div class="kpi"><div class="kpi-lbl">T2M más alto (Epic)</div><div class="kpi-val hi">191d</div><div class="kpi-note">Fix the basics</div></div>
-    <div class="kpi"><div class="kpi-lbl">T2M más bajo (Epic)</div><div class="kpi-val" style="color:#00B5E2;">35.5d</div><div class="kpi-note">Earnings 360°</div></div>
+    <div class="kpi"><div class="kpi-lbl">T2M más alto (Epic)</div><div class="kpi-val hi">191d</div><div class="kpi-note">Fix the basics · meta 130d</div></div>
+    <div class="kpi"><div class="kpi-lbl">T2M más bajo (Epic)</div><div class="kpi-val" style="color:#00B5E2;">35.5d</div><div class="kpi-note">Earnings 360° · meta 40d ✓</div></div>
     <div class="kpi"><div class="kpi-lbl">Principal bottleneck</div><div class="kpi-val hi">Testing &amp; Val</div><div class="kpi-note">122d en Top Tier Service</div></div>
-    <div class="kpi"><div class="kpi-lbl">Promedio general T2M</div><div class="kpi-val">117d</div><div class="kpi-note">Promedio 7 Épicas</div></div>
+    <div class="kpi"><div class="kpi-lbl">Promedio general T2M</div><div class="kpi-val">117d</div><div class="kpi-note">Meta referencia: 85d</div></div>
+  </div>
+
+  <!-- LEGEND FOR T2M COLUMN -->
+  <div style="display:flex;gap:20px;margin-bottom:14px;flex-wrap:wrap;font-size:11px;color:#555;padding:10px 14px;background:#f9f7fd;border-radius:8px;border:0.5px solid #e4ddf5;">
+    <span style="font-weight:500;color:#4F2D7F;">Cómo leer la columna T2M:</span>
+    <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:24px;height:5px;background:#E2007A;border-radius:3px;"></span>Real (días efectivos)</span>
+    <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:2px;height:10px;background:#4F2D7F;border-radius:1px;"></span>Meta (días objetivo)</span>
+    <span style="display:flex;align-items:center;gap:5px;"><span style="color:#E2007A;font-weight:500;">+Nd</span> días sobre meta</span>
+    <span style="display:flex;align-items:center;gap:5px;"><span style="color:#3db87a;font-weight:500;">-Nd</span> días bajo meta ✓</span>
   </div>
 
   <div class="sec">
@@ -62,231 +77,15 @@
       <table class="htable">
         <thead>
           <tr>
-            <th style="width:28%">Epic / Feature</th>
-            <th class="r" style="width:9%">Discovery</th>
-            <th class="r" style="width:10%">Design &amp; Dev</th>
-            <th class="r" style="width:10%">Testing &amp; Val</th>
-            <th class="r" style="width:9%">T2M 2025</th>
-            <th style="width:34%">Highlights</th>
+            <th style="width:26%">Epic / Feature</th>
+            <th class="r" style="width:8%">Discovery</th>
+            <th class="r" style="width:9%">Design &amp; Dev</th>
+            <th class="r" style="width:9%">Testing &amp; Val</th>
+            <th style="width:16%">T2M vs Meta</th>
+            <th style="width:32%">Highlights</th>
           </tr>
         </thead>
-        <tbody>
-
-          <!-- BOOST PRODUCTIVITY -->
-          <tr class="row-bb">
-            <td><span class="bb-dot"></span>Boost Productivity</td>
-            <td style="text-align:right;color:#888;">13.1</td>
-            <td style="text-align:right;color:#888;">23.7</td>
-            <td style="text-align:right;color:#888;">13.3</td>
-            <td style="text-align:right;"><span class="pill pm">50d</span></td>
-            <td><span class="hl">Big Bet más eficiente. Discovery acotado y Dev sin bloqueos mantuvieron ritmo estable.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>Smart Search</td>
-            <td style="text-align:right;color:#888;">10.75</td>
-            <td style="text-align:right;color:#888;">22</td>
-            <td style="text-align:right;color:#888;">3</td>
-            <td style="text-align:right;"><span class="pill pl">35.75d</span></td>
-            <td><span class="hl cyan">T&V de solo 3d: criterios de aceptación claros desde el inicio, sin regresiones.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Quickwins ordenamiento</td>
-            <td style="text-align:right;color:#bbb;">4</td>
-            <td style="text-align:right;color:#bbb;">2</td>
-            <td style="text-align:right;color:#bbb;">1</td>
-            <td style="text-align:right;"><span class="pill pl">7d</span></td>
-            <td><span class="hl cyan">Scope muy acotado, sin dependencias externas y equipo alineado desde el día 1.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Mejoras Accuracy</td>
-            <td style="text-align:right;color:#bbb;">14</td>
-            <td style="text-align:right;color:#bbb;">10</td>
-            <td style="text-align:right;color:#bbb;">18</td>
-            <td style="text-align:right;"><span class="pill pm">42d</span></td>
-            <td><span class="hl">T&V extendido por casos edge no cubiertos en Discovery. Definición de "accuracy aceptable" requirió validación adicional con negocio.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Mejoras Experiencia</td>
-            <td style="text-align:right;color:#bbb;">12</td>
-            <td style="text-align:right;color:#bbb;">9</td>
-            <td style="text-align:right;color:#bbb;">15</td>
-            <td style="text-align:right;"><span class="pill pm">36d</span></td>
-            <td><span class="hl">Revisiones de diseño llegaron tarde, alargando el ciclo de validación con UX.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>Earnings 360°</td>
-            <td style="text-align:right;color:#888;">17.5</td>
-            <td style="text-align:right;color:#888;">6</td>
-            <td style="text-align:right;color:#888;">12</td>
-            <td style="text-align:right;"><span class="pill pl">35.5d</span></td>
-            <td><span class="hl cyan">Dev de 6d: reutilizó componentes existentes. Discovery bien invertido evitó reprocesos.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Incentivos</td>
-            <td style="text-align:right;color:#bbb;">8</td>
-            <td style="text-align:right;color:#bbb;">7</td>
-            <td style="text-align:right;color:#bbb;">9</td>
-            <td style="text-align:right;"><span class="pill pl">24d</span></td>
-            <td><span class="hl cyan">Reglas de negocio simples y bien documentadas facilitaron todo el ciclo.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Gana+</td>
-            <td style="text-align:right;color:#bbb;">7</td>
-            <td style="text-align:right;color:#bbb;">6</td>
-            <td style="text-align:right;color:#bbb;">7</td>
-            <td style="text-align:right;"><span class="pill pl">20d</span></td>
-            <td><span class="hl cyan">Sin integraciones complejas. QA preparó casos de prueba en paralelo con Dev.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Earnings awareness</td>
-            <td style="text-align:right;color:#bbb;">5</td>
-            <td style="text-align:right;color:#bbb;">5</td>
-            <td style="text-align:right;color:#bbb;">6</td>
-            <td style="text-align:right;"><span class="pill pl">16d</span></td>
-            <td><span class="hl cyan">Sin lógica de backend. Stakeholders alineados desde Discovery, aprobaciones ágiles.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>Isa Copilot</td>
-            <td style="text-align:right;color:#888;">11</td>
-            <td style="text-align:right;color:#888;">43</td>
-            <td style="text-align:right;color:#888;">25</td>
-            <td style="text-align:right;"><span class="pill ph">79d</span></td>
-            <td><span class="hl red">Dev de 43d: integración con motor de IA más compleja de lo estimado. Ambientes de prueba no listos al inicio de T&V.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Awareness</td>
-            <td style="text-align:right;color:#bbb;">14</td>
-            <td style="text-align:right;color:#bbb;">10</td>
-            <td style="text-align:right;color:#bbb;">12</td>
-            <td style="text-align:right;"><span class="pill pm">36d</span></td>
-            <td><span class="hl">Discovery largo por falta de definición del modelo de interacción. Dev y T&V fluyeron sin incidentes una vez alineado.</span></td>
-          </tr>
-
-          <!-- PERSONALIZED EXPERIENCE -->
-          <tr class="row-bb">
-            <td><span class="bb-dot"></span>Personalized Experience</td>
-            <td style="text-align:right;color:#888;">24.5</td>
-            <td style="text-align:right;color:#E2007A;font-weight:500;">85.5</td>
-            <td style="text-align:right;color:#888;">41</td>
-            <td style="text-align:right;"><span class="pill ph">151d</span></td>
-            <td><span class="hl red">D&D concentra el 57% del T2M. Alto acoplamiento técnico y cambios de scope a mitad del desarrollo.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>New Cs Guided Experience</td>
-            <td style="text-align:right;color:#888;">18</td>
-            <td style="text-align:right;color:#888;">52</td>
-            <td style="text-align:right;color:#888;">59</td>
-            <td style="text-align:right;"><span class="pill ph">129d</span></td>
-            <td><span class="hl red">T&V superó a Dev: cambios de última hora en componentes generaron múltiples regresiones. Integración con sistema de perfiles bloqueó avance.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Home</td>
-            <td style="text-align:right;color:#bbb;">3</td>
-            <td style="text-align:right;color:#bbb;">6</td>
-            <td style="text-align:right;color:#bbb;">5</td>
-            <td style="text-align:right;"><span class="pill pl">14d</span></td>
-            <td><span class="hl cyan">Reutilizó layout base existente. Solo personalización de contenido, sin desarrollo desde cero.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Guided components</td>
-            <td style="text-align:right;color:#bbb;">3</td>
-            <td style="text-align:right;color:#bbb;">6</td>
-            <td style="text-align:right;color:#bbb;">5</td>
-            <td style="text-align:right;"><span class="pill pl">14d</span></td>
-            <td><span class="hl cyan">Construido sobre librería ya validada. Reutilización de patrones eliminó iteraciones de UX.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Training Capsules</td>
-            <td style="text-align:right;color:#bbb;">2</td>
-            <td style="text-align:right;color:#bbb;">4</td>
-            <td style="text-align:right;color:#bbb;">4</td>
-            <td style="text-align:right;"><span class="pill pl">10d</span></td>
-            <td><span class="hl cyan">Contenido pre-validado por el equipo de formación antes de entrar a Dev. Sin sorpresas en QA.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>Experience to drive growth</td>
-            <td style="text-align:right;color:#888;">31</td>
-            <td style="text-align:right;color:#E2007A;font-weight:500;">119</td>
-            <td style="text-align:right;color:#888;">23</td>
-            <td style="text-align:right;"><span class="pill ph">173d</span></td>
-            <td><span class="hl red">Dev de 119d: scope creció durante el desarrollo, se sumaron integraciones no planificadas y hubo rotación en el equipo técnico.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Home Revamp</td>
-            <td style="text-align:right;color:#bbb;">6</td>
-            <td style="text-align:right;color:#bbb;">11</td>
-            <td style="text-align:right;color:#bbb;">11</td>
-            <td style="text-align:right;"><span class="pill pl">28d</span></td>
-            <td><span class="hl">Rediseño incremental sobre home existente. Evitó reescritura completa y mantuvo el ciclo controlado.</span></td>
-          </tr>
-
-          <!-- TOP TIER SERVICE -->
-          <tr class="row-bb">
-            <td><span class="bb-dot"></span>Top Tier Service</td>
-            <td style="text-align:right;color:#888;">11</td>
-            <td style="text-align:right;color:#888;">51</td>
-            <td style="text-align:right;color:#E2007A;font-weight:500;">122</td>
-            <td style="text-align:right;"><span class="pill ph">184d</span></td>
-            <td><span class="hl red">T&V representa el 66% del T2M. Ambas épicas comparten 122d en validación: cuello estructural en el proceso de pruebas.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>Fix the basics</td>
-            <td style="text-align:right;color:#888;">13</td>
-            <td style="text-align:right;color:#888;">56</td>
-            <td style="text-align:right;color:#E2007A;font-weight:500;">122</td>
-            <td style="text-align:right;"><span class="pill ph">191d</span></td>
-            <td><span class="hl red">Ambientes de prueba con problemas de disponibilidad. Flujos de reserva en sistemas legados forzaron múltiples ciclos de regresión.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Reservation Process Evo</td>
-            <td style="text-align:right;color:#bbb;">7</td>
-            <td style="text-align:right;color:#bbb;">29</td>
-            <td style="text-align:right;color:#bbb;">63</td>
-            <td style="text-align:right;"><span class="pill ph">99d</span></td>
-            <td><span class="hl red">Validaciones con sistemas de stock y pricing. Lo que pasaba en staging fallaba en producción, generando tres rondas de corrección.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>100% Offer Visualization</td>
-            <td style="text-align:right;color:#bbb;">6</td>
-            <td style="text-align:right;color:#bbb;">27</td>
-            <td style="text-align:right;color:#bbb;">59</td>
-            <td style="text-align:right;"><span class="pill ph">92d</span></td>
-            <td><span class="hl red">APIs de múltiples proveedores con formatos inconsistentes. Normalización consumió Dev y T&V requirió validación manual con el equipo comercial.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>Post-Sales</td>
-            <td style="text-align:right;color:#888;">9</td>
-            <td style="text-align:right;color:#888;">46</td>
-            <td style="text-align:right;color:#E2007A;font-weight:500;">122</td>
-            <td style="text-align:right;"><span class="pill ph">177d</span></td>
-            <td><span class="hl red">Validación post-venta requiere coordinación con equipos externos. Esperas entre ciclos de prueba prolongaron T&V al mismo nivel que Fix the basics.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Post-Sales flows</td>
-            <td style="text-align:right;color:#bbb;">9</td>
-            <td style="text-align:right;color:#bbb;">46</td>
-            <td style="text-align:right;color:#bbb;">122</td>
-            <td style="text-align:right;"><span class="pill ph">177d</span></td>
-            <td><span class="hl red">Flujos cruzados en cuatro sistemas. Cada cambio forzaba revalidar los demás. Disponibilidad de equipos UAT fue el principal cuello.</span></td>
-          </tr>
-          <tr class="row-ep">
-            <td class="i1"><span class="ep-dot"></span>Real time Billing: Value-driven experience</td>
-            <td style="text-align:right;color:#888;">15</td>
-            <td style="text-align:right;color:#888;">48</td>
-            <td style="text-align:right;color:#E2007A;font-weight:500;">94</td>
-            <td style="text-align:right;"><span class="pill ph">157d</span></td>
-            <td><span class="hl red">Ambientes de staging no replicaban producción. Coordinación con finanzas y sistemas legados extendió T&V significativamente.</span></td>
-          </tr>
-          <tr class="row-ft">
-            <td class="i2"><span class="ft-dot"></span>Value proposition awareness</td>
-            <td style="text-align:right;color:#bbb;">15</td>
-            <td style="text-align:right;color:#bbb;">48</td>
-            <td style="text-align:right;color:#bbb;">94</td>
-            <td style="text-align:right;"><span class="pill ph">157d</span></td>
-            <td><span class="hl red">Dependiente del motor de billing en tiempo real. Definición del mensaje de valor iterada tres veces con producto antes de cerrar Dev.</span></td>
-          </tr>
-
-        </tbody>
+        <tbody id="tableBody"></tbody>
       </table>
     </div>
     <div class="leg" style="margin-top:8px;">
@@ -302,9 +101,7 @@
     <div class="panel p16">
       <div style="font-size:11px;color:#aaa;margin-bottom:14px;">Días por fase · ordenado por T2M total desc</div>
       <div id="epicLegend" style="display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap;font-size:11px;color:#555;"></div>
-      <div style="position:relative;width:100%;height:260px;">
-        <canvas id="epicChart"></canvas>
-      </div>
+      <div style="position:relative;width:100%;height:260px;"><canvas id="epicChart"></canvas></div>
     </div>
   </div>
 
@@ -315,9 +112,7 @@
       <div class="panel p16">
         <div style="font-size:11px;color:#aaa;margin-bottom:14px;">Peso relativo de cada fase en el T2M total</div>
         <div id="phaseLegend" style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap;font-size:11px;color:#555;"></div>
-        <div style="position:relative;width:100%;height:220px;">
-          <canvas id="phaseChart"></canvas>
-        </div>
+        <div style="position:relative;width:100%;height:220px;"><canvas id="phaseChart"></canvas></div>
       </div>
     </div>
     <div class="sec" style="margin-bottom:0;">
@@ -335,55 +130,13 @@
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:0.5px solid #f0ebfa;">
-              <td style="padding:5px 0;font-size:11px;color:#333;">Fix the basics</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">13</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">56</td>
-              <td style="text-align:right;padding:5px 4px;color:#E2007A;font-weight:500;">122</td>
-              <td style="text-align:right;padding:5px 4px;"><span class="pill ph">191</span></td>
-            </tr>
-            <tr style="border-bottom:0.5px solid #f0ebfa;">
-              <td style="padding:5px 0;font-size:11px;color:#333;">Post-Sales</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">9</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">46</td>
-              <td style="text-align:right;padding:5px 4px;color:#E2007A;font-weight:500;">122</td>
-              <td style="text-align:right;padding:5px 4px;"><span class="pill ph">177</span></td>
-            </tr>
-            <tr style="border-bottom:0.5px solid #f0ebfa;">
-              <td style="padding:5px 0;font-size:11px;color:#333;">Exp. to drive growth</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">31</td>
-              <td style="text-align:right;padding:5px 4px;color:#E2007A;font-weight:500;">119</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">23</td>
-              <td style="text-align:right;padding:5px 4px;"><span class="pill ph">173</span></td>
-            </tr>
-            <tr style="border-bottom:0.5px solid #f0ebfa;">
-              <td style="padding:5px 0;font-size:11px;color:#333;">New Cs Guided Exp</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">18</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">52</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">59</td>
-              <td style="text-align:right;padding:5px 4px;"><span class="pill ph">129</span></td>
-            </tr>
-            <tr style="border-bottom:0.5px solid #f0ebfa;">
-              <td style="padding:5px 0;font-size:11px;color:#333;">Isa Copilot</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">11</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">43</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">25</td>
-              <td style="text-align:right;padding:5px 4px;"><span class="pill ph">79</span></td>
-            </tr>
-            <tr style="border-bottom:0.5px solid #f0ebfa;">
-              <td style="padding:5px 0;font-size:11px;color:#333;">Smart Search</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">10.75</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">22</td>
-              <td style="text-align:right;padding:5px 4px;color:#00B5E2;font-weight:500;">3</td>
-              <td style="text-align:right;padding:5px 4px;"><span class="pill pl">35.75</span></td>
-            </tr>
-            <tr>
-              <td style="padding:5px 0;font-size:11px;color:#333;">Earnings 360°</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">17.5</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">6</td>
-              <td style="text-align:right;padding:5px 4px;color:#888;">12</td>
-              <td style="text-align:right;padding:5px 4px;"><span class="pill pl">35.5</span></td>
-            </tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;"><td style="padding:5px 0;font-size:11px;color:#333;">Fix the basics</td><td style="text-align:right;padding:5px 4px;color:#888;">13</td><td style="text-align:right;padding:5px 4px;color:#888;">56</td><td style="text-align:right;padding:5px 4px;color:#E2007A;font-weight:500;">122</td><td style="text-align:right;padding:5px 4px;"><span style="background:#fde8f3;color:#E2007A;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">191</span></td></tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;"><td style="padding:5px 0;font-size:11px;color:#333;">Post-Sales</td><td style="text-align:right;padding:5px 4px;color:#888;">9</td><td style="text-align:right;padding:5px 4px;color:#888;">46</td><td style="text-align:right;padding:5px 4px;color:#E2007A;font-weight:500;">122</td><td style="text-align:right;padding:5px 4px;"><span style="background:#fde8f3;color:#E2007A;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">177</span></td></tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;"><td style="padding:5px 0;font-size:11px;color:#333;">Exp. to drive growth</td><td style="text-align:right;padding:5px 4px;color:#888;">31</td><td style="text-align:right;padding:5px 4px;color:#E2007A;font-weight:500;">119</td><td style="text-align:right;padding:5px 4px;color:#888;">23</td><td style="text-align:right;padding:5px 4px;"><span style="background:#fde8f3;color:#E2007A;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">173</span></td></tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;"><td style="padding:5px 0;font-size:11px;color:#333;">New Cs Guided Exp</td><td style="text-align:right;padding:5px 4px;color:#888;">18</td><td style="text-align:right;padding:5px 4px;color:#888;">52</td><td style="text-align:right;padding:5px 4px;color:#888;">59</td><td style="text-align:right;padding:5px 4px;"><span style="background:#fde8f3;color:#E2007A;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">129</span></td></tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;"><td style="padding:5px 0;font-size:11px;color:#333;">Isa Copilot</td><td style="text-align:right;padding:5px 4px;color:#888;">11</td><td style="text-align:right;padding:5px 4px;color:#888;">43</td><td style="text-align:right;padding:5px 4px;color:#888;">25</td><td style="text-align:right;padding:5px 4px;"><span style="background:#fde8f3;color:#E2007A;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">79</span></td></tr>
+            <tr style="border-bottom:0.5px solid #f0ebfa;"><td style="padding:5px 0;font-size:11px;color:#333;">Smart Search</td><td style="text-align:right;padding:5px 4px;color:#888;">10.75</td><td style="text-align:right;padding:5px 4px;color:#888;">22</td><td style="text-align:right;padding:5px 4px;color:#00B5E2;font-weight:500;">3</td><td style="text-align:right;padding:5px 4px;"><span style="background:#e5f7fd;color:#007ba3;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">35.75</span></td></tr>
+            <tr><td style="padding:5px 0;font-size:11px;color:#333;">Earnings 360°</td><td style="text-align:right;padding:5px 4px;color:#888;">17.5</td><td style="text-align:right;padding:5px 4px;color:#888;">6</td><td style="text-align:right;padding:5px 4px;color:#888;">12</td><td style="text-align:right;padding:5px 4px;"><span style="background:#e5f7fd;color:#007ba3;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">35.5</span></td></tr>
           </tbody>
           <tfoot>
             <tr style="border-top:1px solid #e4ddf5;">
@@ -391,7 +144,7 @@
               <td style="text-align:right;padding:7px 4px;font-size:11px;color:#4F2D7F;font-weight:500;">16.2</td>
               <td style="text-align:right;padding:7px 4px;font-size:11px;color:#E2007A;font-weight:500;">49.1</td>
               <td style="text-align:right;padding:7px 4px;font-size:11px;color:#E2007A;font-weight:500;">52.3</td>
-              <td style="text-align:right;padding:7px 4px;"><span class="pill ph">117</span></td>
+              <td style="text-align:right;padding:7px 4px;"><span style="background:#fde8f3;color:#E2007A;display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:500;">117</span></td>
             </tr>
           </tfoot>
         </table>
@@ -404,9 +157,7 @@
     <div class="sec-title">5 · T2M total por Epic — ranking</div>
     <div class="panel p16">
       <div style="font-size:11px;color:#aaa;margin-bottom:14px;">T2M 2025 YTD · días totales por épica</div>
-      <div style="position:relative;width:100%;height:320px;">
-        <canvas id="rankChart"></canvas>
-      </div>
+      <div style="position:relative;width:100%;height:320px;"><canvas id="rankChart"></canvas></div>
     </div>
   </div>
 
@@ -414,40 +165,140 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
+const rows = [
+  // type, indent, name, disc, dd, tv, real, meta, highlight, hlClass
+  ['bb', 0, 'Boost Productivity',         13.1, 23.7, 13.3, 50,    40,  'Big Bet más eficiente. Discovery acotado y Dev sin bloqueos mantuvieron ritmo estable.', ''],
+  ['ep', 1, 'Smart Search',               10.75,22,   3,    35.75, 38,  'T&V de solo 3d: criterios de aceptación claros desde el inicio, sin regresiones.', 'cyan'],
+  ['ft', 2, 'Quickwins ordenamiento',     4,    2,    1,    7,     10,  'Scope muy acotado, sin dependencias externas y equipo alineado desde el día 1.', 'cyan'],
+  ['ft', 2, 'Mejoras Accuracy',           14,   10,   18,   42,    32,  'T&V extendido por casos edge no cubiertos en Discovery.', ''],
+  ['ft', 2, 'Mejoras Experiencia',        12,   9,    15,   36,    28,  'Revisiones de diseño llegaron tarde, alargando el ciclo de validación con UX.', ''],
+  ['ep', 1, 'Earnings 360°',              17.5, 6,    12,   35.5,  40,  'Dev de 6d: reutilizó componentes existentes. Discovery bien invertido evitó reprocesos.', 'cyan'],
+  ['ft', 2, 'Incentivos',                 8,    7,    9,    24,    25,  'Reglas de negocio simples y bien documentadas facilitaron todo el ciclo.', 'cyan'],
+  ['ft', 2, 'Gana+',                      7,    6,    7,    20,    22,  'Sin integraciones complejas. QA preparó casos de prueba en paralelo con Dev.', 'cyan'],
+  ['ft', 2, 'Earnings awareness',         5,    5,    6,    16,    20,  'Sin lógica de backend. Stakeholders alineados desde Discovery, aprobaciones ágiles.', 'cyan'],
+  ['ep', 1, 'Isa Copilot',               11,   43,   25,   79,    55,  'Dev de 43d: integración con motor de IA más compleja de lo estimado. Ambientes de prueba no listos al inicio de T&V.', 'red'],
+  ['ft', 2, 'Awareness',                  14,   10,   12,   36,    30,  'Discovery largo por falta de definición del modelo de interacción.', ''],
+
+  ['bb', 0, 'Personalized Experience',    24.5, 85.5, 41,   151,   100, 'D&D concentra el 57% del T2M. Alto acoplamiento técnico y cambios de scope a mitad del desarrollo.', 'red'],
+  ['ep', 1, 'New Cs Guided Experience',   18,   52,   59,   129,   80,  'T&V superó a Dev: cambios de última hora generaron múltiples regresiones. Integración con sistema de perfiles bloqueó avance.', 'red'],
+  ['ft', 2, 'Home',                       3,    6,    5,    14,    18,  'Reutilizó layout base existente. Solo personalización de contenido, sin desarrollo desde cero.', 'cyan'],
+  ['ft', 2, 'Guided components',          3,    6,    5,    14,    18,  'Construido sobre librería ya validada. Reutilización de patrones eliminó iteraciones de UX.', 'cyan'],
+  ['ft', 2, 'Training Capsules',          2,    4,    4,    10,    15,  'Contenido pre-validado por el equipo de formación antes de entrar a Dev. Sin sorpresas en QA.', 'cyan'],
+  ['ep', 1, 'Experience to drive growth', 31,   119,  23,   173,   110, 'Dev de 119d: scope creció durante el desarrollo, se sumaron integraciones no planificadas y hubo rotación en el equipo técnico.', 'red'],
+  ['ft', 2, 'Home Revamp',                6,    11,   11,   28,    30,  'Rediseño incremental sobre home existente. Evitó reescritura completa y mantuvo el ciclo controlado.', ''],
+
+  ['bb', 0, 'Top Tier Service',           11,   51,   122,  184,   120, 'T&V representa el 66% del T2M. Ambas épicas comparten 122d en validación: cuello estructural en el proceso de pruebas.', 'red'],
+  ['ep', 1, 'Fix the basics',             13,   56,   122,  191,   130, 'Ambientes de prueba con problemas de disponibilidad. Flujos en sistemas legados forzaron múltiples ciclos de regresión.', 'red'],
+  ['ft', 2, 'Reservation Process Evo',    7,    29,   63,   99,    65,  'Validaciones con sistemas de stock y pricing. Staging no replicaba producción, generando tres rondas de corrección.', 'red'],
+  ['ft', 2, '100% Offer Visualization',   6,    27,   59,   92,    60,  'APIs de múltiples proveedores con formatos inconsistentes. T&V requirió validación manual con el equipo comercial.', 'red'],
+  ['ep', 1, 'Post-Sales',                 9,    46,   122,  177,   120, 'Validación post-venta requiere coordinación con equipos externos. Esperas entre ciclos prolongaron T&V al mismo nivel que Fix the basics.', 'red'],
+  ['ft', 2, 'Post-Sales flows',           9,    46,   122,  177,   120, 'Flujos cruzados en cuatro sistemas. Cada cambio forzaba revalidar los demás. Disponibilidad de equipos UAT fue el principal cuello.', 'red'],
+  ['ep', 1, 'Real time Billing',          15,   48,   94,   157,   100, 'Ambientes de staging no replicaban producción. Coordinación con finanzas y sistemas legados extendió T&V significativamente.', 'red'],
+  ['ft', 2, 'Value proposition awareness',15,   48,   94,   157,   100, 'Dependiente del motor de billing en tiempo real. Definición del mensaje de valor iterada tres veces con producto.', 'red'],
+];
+
+const MAX_DAYS = 200;
+
+function barColor(real, meta) {
+  return real > meta ? '#E2007A' : '#3db87a';
+}
+function deltaHtml(real, meta) {
+  const d = real - meta;
+  if (d > 0) return `<span class="t2m-delta delta-over">+${d}d</span>`;
+  if (d < 0) return `<span class="t2m-delta delta-under">${d}d</span>`;
+  return `<span class="t2m-delta" style="color:#aaa;">= meta</span>`;
+}
+function pillClass(real) {
+  if (real >= 60) return 'background:#fde8f3;color:#E2007A;';
+  if (real >= 30) return 'background:#ede8fa;color:#4F2D7F;';
+  return 'background:#e5f7fd;color:#007ba3;';
+}
+function rowClass(type) {
+  if (type==='bb') return 'row-bb';
+  if (type==='ep') return 'row-ep';
+  return 'row-ft';
+}
+function dotHtml(type) {
+  if (type==='bb') return '<span class="bb-dot"></span>';
+  if (type==='ep') return '<span class="ep-dot"></span>';
+  return '<span class="ft-dot"></span>';
+}
+function indentClass(indent) {
+  return indent===1 ? 'i1' : indent===2 ? 'i2' : '';
+}
+
+const tbody = document.getElementById('tableBody');
+rows.forEach(([type, indent, name, disc, dd, tv, real, meta, hl, hlCls]) => {
+  const realPct = Math.min(real / MAX_DAYS * 100, 100);
+  const metaPct = Math.min(meta / MAX_DAYS * 100, 100);
+  const bColor = barColor(real, meta);
+  const discVal = disc !== null ? disc : '—';
+  const ddVal   = dd   !== null ? dd   : '—';
+  const tvVal   = tv   !== null ? tv   : '—';
+  const realStr = real !== null ? real : '—';
+  const metaStr = meta !== null ? meta : '—';
+
+  const t2mCell = real !== null ? `
+    <div class="t2m-cell">
+      <div class="t2m-nums">
+        <span class="t2m-real" style="${pillClass(real)}padding:1px 6px;border-radius:20px;">${realStr}d</span>
+        <span class="t2m-meta">meta ${metaStr}d</span>
+      </div>
+      ${deltaHtml(real, meta)}
+      <div class="bar-track">
+        <div class="bar-real" style="width:${realPct}%;background:${bColor};"></div>
+        <div class="bar-goal" style="left:${metaPct}%;"></div>
+      </div>
+    </div>` : `<span class="na">—</span>`;
+
+  const hlHtml = `<span class="hl${hlCls ? ' '+hlCls : ''}">${hl}</span>`;
+
+  tbody.innerHTML += `
+    <tr class="${rowClass(type)}">
+      <td class="${indentClass(indent)}">${dotHtml(type)}${name}</td>
+      <td style="text-align:right;color:#888;">${discVal}</td>
+      <td style="text-align:right;color:#888;">${ddVal}</td>
+      <td style="text-align:right;color:#888;">${tvVal}</td>
+      <td>${t2mCell}</td>
+      <td>${hlHtml}</td>
+    </tr>`;
+});
+
+// Charts
 const epics = ['Fix the basics','Post-Sales','Exp. to drive growth','New Cs Guided Exp','Isa Copilot','Smart Search','Earnings 360°'];
-const disc =  [13,  9,  31, 18, 11,    10.75, 17.5];
-const dd =    [56,  46, 119,52, 43,    22,    6   ];
-const tv =    [122, 122,23, 59, 25,    3,     12  ];
-const tot =   [191, 177,173,129,79,    35.75, 35.5];
+const disc2 = [13,9,31,18,11,10.75,17.5];
+const dd2   = [56,46,119,52,43,22,6];
+const tv2   = [122,122,23,59,25,3,12];
+const tot2  = [191,177,173,129,79,35.75,35.5];
 
-const phaseLegData = [
-  {label:'Discovery', color:'#9b7fd4'},
-  {label:'Design & Dev', color:'#4F2D7F'},
-  {label:'Testing & Val', color:'#00B5E2'}
-];
 const epicLegData = [
-  {label:'Fix the basics · 191d', color:'#E2007A'},
-  {label:'Post-Sales · 177d', color:'#c0005a'},
-  {label:'Exp. to drive growth · 173d', color:'#4F2D7F'},
-  {label:'New Cs Guided Exp · 129d', color:'#7b5ea7'},
-  {label:'Isa Copilot · 79d', color:'#9b7fd4'},
-  {label:'Smart Search · 35.75d', color:'#00B5E2'},
-  {label:'Earnings 360° · 35.5d', color:'#7dd4ed'}
+  {label:'Fix the basics · 191d',color:'#E2007A'},
+  {label:'Post-Sales · 177d',color:'#c0005a'},
+  {label:'Exp. to drive growth · 173d',color:'#4F2D7F'},
+  {label:'New Cs Guided Exp · 129d',color:'#7b5ea7'},
+  {label:'Isa Copilot · 79d',color:'#9b7fd4'},
+  {label:'Smart Search · 35.75d',color:'#00B5E2'},
+  {label:'Earnings 360° · 35.5d',color:'#7dd4ed'}
+];
+const phaseLegData = [
+  {label:'Discovery',color:'#9b7fd4'},
+  {label:'Design & Dev',color:'#4F2D7F'},
+  {label:'Testing & Val',color:'#00B5E2'}
 ];
 
-document.getElementById('epicLegend').innerHTML = epicLegData.map(d =>
+document.getElementById('epicLegend').innerHTML = epicLegData.map(d=>
   `<span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:${d.color};display:inline-block;"></span>${d.label}</span>`
 ).join('');
-document.getElementById('phaseLegend').innerHTML = phaseLegData.map(d =>
+document.getElementById('phaseLegend').innerHTML = phaseLegData.map(d=>
   `<span style="display:flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:2px;background:${d.color};display:inline-block;"></span>${d.label}</span>`
 ).join('');
 
-new Chart(document.getElementById('epicChart'), {
+new Chart(document.getElementById('epicChart'),{
   type:'bar',
   data:{labels:epics,datasets:[
-    {label:'Discovery',data:disc,backgroundColor:'#9b7fd4',borderRadius:2},
-    {label:'Design & Dev',data:dd,backgroundColor:'#4F2D7F',borderRadius:2},
-    {label:'Testing & Val',data:tv,backgroundColor:'#00B5E2',borderRadius:2}
+    {label:'Discovery',data:disc2,backgroundColor:'#9b7fd4',borderRadius:2},
+    {label:'Design & Dev',data:dd2,backgroundColor:'#4F2D7F',borderRadius:2},
+    {label:'Testing & Val',data:tv2,backgroundColor:'#00B5E2',borderRadius:2}
   ]},
   options:{responsive:true,maintainAspectRatio:false,
     plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y}d`}}},
@@ -458,12 +309,12 @@ new Chart(document.getElementById('epicChart'), {
   }
 });
 
-new Chart(document.getElementById('phaseChart'), {
+new Chart(document.getElementById('phaseChart'),{
   type:'bar',
   data:{labels:epics,datasets:[
-    {label:'Discovery',data:disc.map((v,i)=>Math.round(v/tot[i]*100)),backgroundColor:'#9b7fd4',borderRadius:2},
-    {label:'Design & Dev',data:dd.map((v,i)=>Math.round(v/tot[i]*100)),backgroundColor:'#4F2D7F',borderRadius:2},
-    {label:'Testing & Val',data:tv.map((v,i)=>Math.round(v/tot[i]*100)),backgroundColor:'#00B5E2',borderRadius:2}
+    {label:'Discovery',data:disc2.map((v,i)=>Math.round(v/tot2[i]*100)),backgroundColor:'#9b7fd4',borderRadius:2},
+    {label:'Design & Dev',data:dd2.map((v,i)=>Math.round(v/tot2[i]*100)),backgroundColor:'#4F2D7F',borderRadius:2},
+    {label:'Testing & Val',data:tv2.map((v,i)=>Math.round(v/tot2[i]*100)),backgroundColor:'#00B5E2',borderRadius:2}
   ]},
   options:{responsive:true,maintainAspectRatio:false,
     plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y}%`}}},
@@ -474,11 +325,11 @@ new Chart(document.getElementById('phaseChart'), {
   }
 });
 
-new Chart(document.getElementById('rankChart'), {
+new Chart(document.getElementById('rankChart'),{
   type:'bar',
   data:{labels:epics,datasets:[{
-    label:'T2M 2025',data:tot,
-    backgroundColor:tot.map(v=>v===Math.max(...tot)?'#E2007A':'#4F2D7F'),
+    label:'T2M 2025',data:tot2,
+    backgroundColor:tot2.map(v=>v===Math.max(...tot2)?'#E2007A':'#4F2D7F'),
     borderRadius:3
   }]},
   options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
